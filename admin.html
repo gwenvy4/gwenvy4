@@ -30,7 +30,7 @@ button.alt{background:#ffe0ec;color:#a02c60}button.x{background:#ffd6d6;color:#b
 </style>
 </head>
 <body>
-<h1>🌸 Admin gwenvy</h1>
+<h1>🌸 Admin gwenvy <small style="font-size:12px;opacity:.6">v3</small></h1>
 <p class="sub">Ubah isi web, lalu tekan <b>Simpan ke web</b>. Web utama berubah otomatis dalam 1-3 menit.</p>
 
 <div class="card"><h2>Profil</h2>
@@ -60,7 +60,8 @@ button.alt{background:#ffe0ec;color:#a02c60}button.x{background:#ffd6d6;color:#b
 <label>Nama repository</label><input type="text" id="ghr" autocapitalize="none">
 <label>Token</label><input type="password" id="ght" placeholder="github_pat_..." autocomplete="off">
 <p class="sub" style="margin-top:8px">Token disimpan hanya di HP ini. Jangan dibagikan ke siapa pun.</p>
-<div class="row"><button class="alt" id="bl">Muat isi web sekarang</button></div></div>
+<div class="row"><button class="alt" id="bl">Muat isi web sekarang</button></div>
+<p class="sub" style="margin-top:10px"><b>Status:</b> <span id="last">belum ada</span></p></div>
 
 <div class="card"><h2>Lainnya</h2><div class="row">
 <button class="alt" id="imp">Buka index.html lama</button><button class="x" id="rst">Reset ke awal</button></div></div>
@@ -376,7 +377,7 @@ try { cfg = JSON.parse(localStorage.getItem("gw_cfg")); } catch (e) {}
 cfg = Object.assign({}, DEF, cfg || {});
 var tm;
 var mt;
-function msg(t) { var m = $("#msg"); m.textContent = t; m.style.display = "block"; clearTimeout(mt); mt = setTimeout(function () { m.style.display = "none"; }, 7000); }
+function msg(t) { var m = $("#msg"); m.textContent = t; $("#last").textContent = t; m.style.display = "block"; clearTimeout(mt); mt = setTimeout(function () { m.style.display = "none"; }, 7000); }
 function save() {
   try { localStorage.setItem("gw_cfg", JSON.stringify(cfg)); } catch (e) {}
   clearTimeout(tm); tm = setTimeout(function () { if ($("#pv").style.display === "block") prev(); }, 700);
